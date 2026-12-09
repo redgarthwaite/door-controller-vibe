@@ -1,0 +1,7 @@
+# Partition table for the MCUboot layout.
+# MCUboot owns 0x1000-0xBFFF, the image slots 0x20000-0x21FFFF and scratch
+# 0x220000-0x25FFFF, so the table lives at 0x260000 (CONFIG_PARTITION_TABLE_OFFSET)
+# and only holds the data partitions the app needs (Wi-Fi uses NVS).
+# Name,    Type, SubType, Offset,   Size
+nvs,       data, nvs,     0x261000, 0x6000
+phy_init,  data, phy,     0x267000, 0x1000

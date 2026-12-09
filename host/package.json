@@ -1,0 +1,14 @@
+{
+  "name": "door-controller-host",
+  "version": "1.0.0",
+  "description": "Host server for ESP32 door controller — WebSocket bridge, MQTT access decisions, and live dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mqtt": "^5.10.0",
+    "ws": "^8.18.0"
+  }
+}

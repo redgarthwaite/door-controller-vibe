@@ -1,0 +1,111 @@
+menu "Door Controller Configuration"
+
+    menu "Wi-Fi Settings"
+        config DOOR_WIFI_SSID
+            string "Wi-Fi SSID"
+            default "DoorController"
+            help
+                Wi-Fi network name to connect to.
+
+        config DOOR_WIFI_PASSWORD
+            string "Wi-Fi Password"
+            default "password123"
+            help
+                Wi-Fi network password.
+
+        config DOOR_WIFI_MAX_RETRY
+            int "Maximum Wi-Fi reconnect retries before backoff reset"
+            default 10
+            help
+                After this many consecutive failures the backoff resets.
+    endmenu
+
+    menu "MQTT Settings"
+        config DOOR_MQTT_BROKER_URI
+            string "MQTT Broker URI"
+            default "mqtt://192.168.1.100:1883"
+            help
+                URI of the MQTT broker (e.g. mqtt://host:1883).
+
+        config DOOR_MQTT_TOPIC_STATUS
+            string "MQTT status topic"
+            default "door/status"
+
+        config DOOR_MQTT_TOPIC_CREDENTIAL
+            string "MQTT credential topic"
+            default "door/credential"
+
+        config DOOR_MQTT_TOPIC_COMMAND
+            string "MQTT command topic"
+            default "door/command"
+
+        config DOOR_MQTT_TOPIC_STATE
+            string "MQTT door-state topic"
+            default "door/state"
+
+        config DOOR_MQTT_KEEPALIVE
+            int "MQTT keepalive (seconds)"
+            default 15
+            help
+                Keepalive interval. The dashboard detects offline
+                within this window after the board is unplugged.
+    endmenu
+
+    menu "WebSocket Settings"
+        config DOOR_WS_URI
+            string "WebSocket Server URI"
+            default "ws://192.168.1.100:3000/ws"
+            help
+                WebSocket endpoint that receives presence data.
+
+        config DOOR_WS_RECONNECT_MS
+            int "WebSocket reconnect interval (ms)"
+            default 2000
+    endmenu
+
+    menu "Pin Assignments"
+        config DOOR_LD2410_TX_PIN
+            int "LD2410C UART TX GPIO"
+            default 17
+
+        config DOOR_LD2410_RX_PIN
+            int "LD2410C UART RX GPIO"
+            default 16
+
+        config DOOR_LD2410_UART_NUM
+            int "LD2410C UART number (0-2)"
+            default 2
+
+        config DOOR_LD2410_BAUD
+            int "LD2410C UART baud rate"
+            default 256000
+
+        config DOOR_PN532_SDA_PIN
+            int "PN532 I2C SDA GPIO"
+            default 21
+
+        config DOOR_PN532_SCL_PIN
+            int "PN532 I2C SCL GPIO"
+            default 22
+
+        config DOOR_PN532_RST_PIN
+            int "PN532 reset GPIO (-1 = not wired)"
+            default 4
+            help
+                GPIO wired (through a ~1k resistor) to the PN532 board's reset
+                pin. The firmware pulses it low at boot so the PN532 always
+                starts from a clean state, even when only the ESP32 was reset.
+                Driven open-drain, so it is harmless if nothing is connected.
+
+        config DOOR_LED_PIN
+            int "Door strike LED GPIO"
+            default 2
+    endmenu
+
+    config DOOR_DEFAULT_UNLOCK_TIME
+        int "Default unlock time (seconds)"
+        default 5
+        help
+            Unlock duration when the grant message omits unlock_time.
+
+endmenu

@@ -1,0 +1,27 @@
+# Build artifacts
+firmware/build/
+Lab-Project-FreeRTOS-MCUBoot/
+
+# Generated ESP-IDF config: holds the Wi-Fi password and host IPs set via
+# menuconfig. Defaults live in firmware/sdkconfig.defaults.
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+# Host dependencies
+host/node_modules/
+
+# Keys (generated during build — do NOT commit real keys)
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Serial captures from the OTA demo scripts
+demo-logs/

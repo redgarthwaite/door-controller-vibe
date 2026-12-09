@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door Controller Dashboard</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --border: #2a2d3a;
+    --text: #e4e6eb; --text-dim: #8b8fa3; --accent: #3b82f6;
+    --green: #22c55e; --red: #ef4444; --yellow: #eab308;
+    --radius: 12px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; padding: 24px;
+  }
+  h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; }
+  h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+       color: var(--text-dim); margin-bottom: 12px; font-weight: 500; }
+
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .card.full { grid-column: 1 / -1; }
+
+  /* Status row */
+  .status-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .status-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    display: inline-block; margin-right: 6px;
+  }
+  .status-dot.online  { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .status-dot.offline { background: var(--red);   box-shadow: 0 0 8px var(--red); }
+  .status-label { font-size: 1rem; font-weight: 500; }
+  .meta { color: var(--text-dim); font-size: 0.85rem; }
+
+  /* Big number */
+  .big-number { font-size: 3rem; font-weight: 700; line-height: 1; }
+  .unit { font-size: 1rem; color: var(--text-dim); margin-left: 4px; }
+
+  /* Chart */
+  canvas#chart {
+    width: 100%; height: 180px; display: block; margin-top: 12px;
+    border-radius: 8px; background: #12141c;
+  }
+
+  /* Credential */
+  .cred-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+  }
+  .cred-badge.grant { background: rgba(34,197,94,0.15); color: var(--green); }
+  .cred-badge.deny  { background: rgba(239,68,68,0.15); color: var(--red); }
+  .cred-uid { font-family: monospace; font-size: 1.1rem; }
+
+  /* Door state */
+  .door-state {
+    font-size: 1.3rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
+  }
+  .door-icon { font-size: 1.5rem; }
+  .countdown { font-size: 2rem; font-weight: 700; color: var(--yellow); margin-top: 8px; }
+
+  /* Buttons */
+  button {
+    background: var(--accent); color: #fff; border: none;
+    padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;
+    cursor: pointer; font-weight: 500; transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.85; }
+  button.danger { background: var(--red); }
+  button.small { padding: 6px 12px; font-size: 0.8rem; }
+
+  /* Inputs */
+  input[type="text"], input[type="number"] {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; width: 100%;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+
+  /* Allow list table */
+  .allow-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .allow-table th, .allow-table td {
+    text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .allow-table th { color: var(--text-dim); font-weight: 500; font-size: 0.8rem; }
+  .allow-table td.uid { font-family: monospace; }
+
+  .add-row { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .add-row input { flex: 1; }
+
+  /* Connection banner */
+  #conn-banner {
+    display: none; background: rgba(239,68,68,0.15); color: var(--red);
+    padding: 10px 16px; border-radius: 8px; margin-bottom: 16px;
+    font-size: 0.9rem; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>🚪 Door Controller</h1>
+<div id="conn-banner">Dashboard disconnected from server — reconnecting…</div>
+
+<div class="grid">
+
+  <!-- Device Status -->
+  <div class="card">
+    <h2>Device Status</h2>
+    <div class="status-row">
+      <div>
+        <span class="status-dot offline" id="status-dot"></span>
+        <span class="status-label" id="status-label">Offline</span>
+      </div>
+      <span class="meta" id="fw-version">FW: —</span>
+    </div>
+  </div>
+
+  <!-- Door State -->
+  <div class="card">
+    <h2>Door State</h2>
+    <div class="door-state">
+      <span class="door-icon" id="door-icon">🔒</span>
+      <span id="door-label">Locked</span>
+    </div>
+    <div class="countdown" id="countdown" style="display:none;"></div>
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 10px;">
+      <input type="number" id="unlock-dur" value="5" min="1" max="60" style="width:70px;">
+      <span class="meta">seconds</span>
+      <button id="btn-unlock">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Presence -->
+  <div class="card full">
+    <h2>Presence Sensor</h2>
+    <div style="display:flex; align-items:baseline; gap:12px;">
+      <span class="big-number" id="distance">—</span>
+      <span class="unit">cm</span>
+      <span class="meta" id="target-state"></span>
+    </div>
+    <canvas id="chart"></canvas>
+  </div>
+
+  <!-- Last Credential -->
+  <div class="card">
+    <h2>Last Credential</h2>
+    <div id="cred-none" class="meta">No badge reads yet</div>
+    <div id="cred-info" style="display:none;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+        <span class="cred-uid" id="cred-uid"></span>
+        <span class="cred-badge" id="cred-decision"></span>
+      </div>
+      <div class="meta" id="cred-time"></div>
+    </div>
+  </div>
+
+  <!-- Allow List -->
+  <div class="card">
+    <h2>Allow List</h2>
+    <table class="allow-table">
+      <thead><tr><th>UID</th><th>Name</th><th></th></tr></thead>
+      <tbody id="allow-body"></tbody>
+    </table>
+    <div class="add-row">
+      <input type="text" id="new-uid" placeholder="Card UID (hex)">
+      <input type="text" id="new-name" placeholder="Name">
+      <button class="small" id="btn-add">Add</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  // ---- State ----
+  let ws = null;
+  let reconnectDelay = 1000;
+  const MAX_POINTS = 300;
+  const presenceData = [];          // {t: Date.now(), d: distance_cm}
+  let countdownTimer = null;
+  let countdownRemaining = 0;
+
+  // ---- DOM refs ----
+  const $statusDot   = document.getElementById('status-dot');
+  const $statusLabel = document.getElementById('status-label');
+  const $fwVersion   = document.getElementById('fw-version');
+  const $distance    = document.getElementById('distance');
+  const $targetState = document.getElementById('target-state');
+  const $doorIcon    = document.getElementById('door-icon');
+  const $doorLabel   = document.getElementById('door-label');
+  const $countdown   = document.getElementById('countdown');
+  const $credNone    = document.getElementById('cred-none');
+  const $credInfo    = document.getElementById('cred-info');
+  const $credUid     = document.getElementById('cred-uid');
+  const $credDecision= document.getElementById('cred-decision');
+  const $credTime    = document.getElementById('cred-time');
+  const $allowBody   = document.getElementById('allow-body');
+  const $connBanner  = document.getElementById('conn-banner');
+  const canvas       = document.getElementById('chart');
+  const ctx          = canvas.getContext('2d');
+
+  // ---- Chart ----
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width  = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function drawChart() {
+    const w = canvas.getBoundingClientRect().width;
+    const h = canvas.getBoundingClientRect().height;
+    const pad = { top: 10, right: 10, bottom: 24, left: 44 };
+    const plotW = w - pad.left - pad.right;
+    const plotH = h - pad.top - pad.bottom;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Y-axis: 0-500 cm
+    const yMax = 500;
+    ctx.strokeStyle = '#2a2d3a'; ctx.lineWidth = 1;
+    for (let v = 0; v <= yMax; v += 100) {
+      const y = pad.top + plotH - (v / yMax) * plotH;
+      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+      ctx.fillStyle = '#555'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText(v + '', pad.left - 6, y + 4);
+    }
+
+    if (presenceData.length < 2) return;
+
+    const now = Date.now();
+    const windowMs = 30000;
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2;
+    let started = false;
+    for (const p of presenceData) {
+      const x = pad.left + ((p.t - (now - windowMs)) / windowMs) * plotW;
+      const y = pad.top + plotH - (Math.min(p.d, yMax) / yMax) * plotH;
+      if (!started) { ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // X-axis labels
+    ctx.fillStyle = '#555'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+    for (let s = 0; s <= 30; s += 10) {
+      const x = pad.left + (s / 30) * plotW;
+      ctx.fillText(s === 0 ? '-30s' : s === 30 ? 'now' : `-${30 - s}s`, x, h - 4);
+    }
+  }
+
+  // ---- Countdown ----
+  function startCountdown(seconds) {
+    clearInterval(countdownTimer);
+    countdownRemaining = seconds;
+    $countdown.style.display = 'block';
+    $countdown.textContent = countdownRemaining + 's';
+    countdownTimer = setInterval(() => {
+      countdownRemaining--;
+      if (countdownRemaining <= 0) {
+        clearInterval(countdownTimer);
+        $countdown.style.display = 'none';
+        setDoorState('locked');
+      } else {
+        $countdown.textContent = countdownRemaining + 's';
+      }
+    }, 1000);
+  }
+
+  function setDoorState(state, remaining) {
+    if (state === 'unlocked') {
+      $doorIcon.textContent = '🔓';
+      $doorLabel.textContent = 'Unlocked';
+      $doorLabel.style.color = 'var(--green)';
+      if (remaining > 0) startCountdown(remaining);
+    } else {
+      $doorIcon.textContent = '🔒';
+      $doorLabel.textContent = 'Locked';
+      $doorLabel.style.color = 'var(--text)';
+      clearInterval(countdownTimer);
+      $countdown.style.display = 'none';
+    }
+  }
+
+  // ---- Allow list ----
+  function renderAllowlist(entries) {
+    $allowBody.innerHTML = '';
+    for (const e of entries) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="uid">${esc(e.uid)}</td><td>${esc(e.name)}</td>
+        <td><button class="small danger" data-uid="${esc(e.uid)}">Remove</button></td>`;
+      tr.querySelector('button').addEventListener('click', () => {
+        send({ type: 'remove_uid', uid: e.uid });
+      });
+      $allowBody.appendChild(tr);
+    }
+  }
+
+  function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  // ---- WebSocket ----
+  function connect() {
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    ws = new WebSocket(`${proto}://${location.host}/dashboard`);
+
+    ws.onopen = () => {
+      console.log('Dashboard connected');
+      $connBanner.style.display = 'none';
+      reconnectDelay = 1000;
+      send({ type: 'get_allowlist' });
+    };
+
+    ws.onmessage = (ev) => {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch { return; }
+
+      switch (msg.type) {
+        case 'presence': {
+          const d = msg.data;
+          $distance.textContent = d.distance_cm;
+          if (d.target_state) $targetState.textContent = d.target_state;
+          if (d.fw_version) $fwVersion.textContent = 'FW: ' + d.fw_version;
+          presenceData.push({ t: Date.now(), d: d.distance_cm });
+          while (presenceData.length > MAX_POINTS) presenceData.shift();
+          drawChart();
+          break;
+        }
+        case 'credential': {
+          const c = msg.data;
+          $credNone.style.display = 'none';
+          $credInfo.style.display = 'block';
+          $credUid.textContent = c.uid;
+          $credDecision.textContent = c.decision;
+          $credDecision.className = 'cred-badge ' + c.decision;
+          $credTime.textContent = new Date(c.timestamp * 1000).toLocaleString();
+          break;
+        }
+        case 'door_state': {
+          const s = msg.data;
+          setDoorState(s.state, s.remaining || 0);
+          break;
+        }
+        case 'device_status': {
+          const online = msg.data.status === 'online';
+          $statusDot.className = 'status-dot ' + (online ? 'online' : 'offline');
+          $statusLabel.textContent = online ? 'Online' : 'Offline';
+          break;
+        }
+        case 'fw_version': {
+          $fwVersion.textContent = 'FW: ' + msg.data.fw_version;
+          break;
+        }
+        case 'allowlist': {
+          renderAllowlist(msg.data.entries || []);
+          break;
+        }
+      }
+    };
+
+    ws.onclose = () => {
+      console.log('Dashboard disconnected, reconnecting in', reconnectDelay, 'ms');
+      $connBanner.style.display = 'block';
+      setTimeout(connect, reconnectDelay);
+      reconnectDelay = Math.min(reconnectDelay * 1.5, 10000);
+    };
+
+    ws.onerror = () => {};   // onclose fires after onerror
+  }
+
+  function send(msg) {
+    if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
+  }
+
+  // ---- UI events ----
+  document.getElementById('btn-unlock').addEventListener('click', () => {
+    const dur = parseInt(document.getElementById('unlock-dur').value, 10) || 5;
+    send({ type: 'manual_unlock', unlock_time: dur });
+  });
+
+  document.getElementById('btn-add').addEventListener('click', () => {
+    const uid  = document.getElementById('new-uid').value.trim();
+    const name = document.getElementById('new-name').value.trim();
+    if (!uid) return;
+    send({ type: 'add_uid', uid, name: name || uid });
+    document.getElementById('new-uid').value = '';
+    document.getElementById('new-name').value = '';
+  });
+
+  // Redraw chart periodically to scroll the time window even without new data
+  setInterval(drawChart, 500);
+
+  connect();
+})();
+</script>
+</body>
+</html>
