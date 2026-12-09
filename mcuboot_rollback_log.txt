@@ -1,0 +1,307 @@
+MCUboot Rollback Demo Log
+==============================
+Captured: 2026-12-09
+
+--- boot1_test_boot_of_v2_0_0.log ---
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff6438,len:5948
+ho 0 tail 12 room 4
+load:0x40080000,len:25676
+load:0x4009d000,len:2716
+entry 0x4008057c
+ [INF] Starting bootloader...
+ [INF] Bootloader port initialized.
+ [INF] Bootloader logging initialized.
+ [INF] Bootloader serial IF initialized.
+ [INF] Checking serial boot activation pin/button.
+ [INF] Skipping serial boot mode...
+ [INF] Starting boot...
+ [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x1
+ [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+ [INF] Boot source: primary slot
+ [INF] Swap type: test
+ [INF] br_image_off = 0x20000
+ [INF] ih_hdr_size = 0x20
+ [INF] DRAM segment: start=0x32b38, size=0x403c, vaddr=0x3ffb0000
+ [INF] IRAM segment: start=0x36b74, size=0x14d24, vaddr=0x40080000
+ [INF] start=0x40082948
+I (13240) cpu_start: Pro cpu up.
+I (13240) cpu_start: Starting app cpu, entry point is 0x40082600
+I (0) cpu_start: App cpu up.
+I (13256) cpu_start: Pro cpu start user code
+I (13256) cpu_start: cpu freq: 160000000
+I (13256) cpu_start: Application information:
+I (13261) cpu_start: Project name:     door_controller
+I (13267) cpu_start: App version:      efee767-dirty
+I (13273) cpu_start: Compile time:     Dec  9 2026 11:43:47
+I (13279) cpu_start: ELF file SHA256:  0000000000000000...
+I (13285) cpu_start: ESP-IDF:          v4.3-dirty
+I (13291) heap_init: Initializing. RAM available for dynamic allocation:
+I (13298) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (13304) heap_init: At 3FFB8018 len 00027FE8 (159 KiB): DRAM
+I (13311) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (13317) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (13324) heap_init: At 40094D24 len 0000B2DC (44 KiB): IRAM
+I (13332) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+I (13346) main: === Door Controller Firmware ===
+I (13351) main: Firmware version: 2.0.0
+I (13393) wifi:wifi driver task: 3ffc202c, prio:23, stack:6656, core=0
+I (13394) system_api: Base MAC address is not set
+I (13394) system_api: read default base MAC address from EFUSE
+I (13413) wifi:wifi firmware version: c7d0450
+I (13414) wifi:wifi certification version: v7.0
+I (13414) wifi:config NVS flash: enabled
+I (13415) wifi:config nano formating: disabled
+I (13419) wifi:Init data frame dynamic rx buffer num: 32
+I (13424) wifi:Init management frame dynamic rx buffer num: 32
+I (13429) wifi:Init management short buffer num: 32
+I (13434) wifi:Init dynamic tx buffer num: 32
+I (13438) wifi:Init static rx buffer size: 1600
+I (13442) wifi:Init static rx buffer num: 10
+I (13446) wifi:Init dynamic rx buffer num: 32
+I (13451) wifi_init: rx ba win: 6
+I (13454) wifi_init: tcpip mbox: 32
+I (13458) wifi_init: udp mbox: 6
+I (13462) wifi_init: tcp mbox: 6
+I (13466) wifi_init: tcp tx win: 5744
+I (13471) wifi_init: tcp rx win: 5744
+I (13475) wifi_init: tcp mss: 1440
+I (13479) wifi_init: WiFi IRAM OP enabled
+I (13484) wifi_init: WiFi RX IRAM OP enabled
+I (13491) phy_init: phy_version 4670,719f9f6,Feb 18 2021,17:07:07
+I (13591) wifi:mode : sta (7c:d5:44:36:ad:34)
+I (13592) wifi:enable tsf
+I (13593) wifi: Wi-Fi STA started, connecting to "A_Linksys_To_The_Past"â€¦
+I (13596) gpio: GPIO[4]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (13597) ld2410: UART2 initialised (TX=17 RX=16 baud=256000)
+I (13610) ld2410: Presence task started
+I (13615) main: All tasks started
+I (13615) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (13628) door: Door task started (LED GPIO 2)
+I (13675) pn532: Reset pulse on GPIO4 (pin read 0 before pulse)
+I (13675) gpio: GPIO[21]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (13680) gpio: GPIO[22]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (13689) pn532: Idle lines: SDA(GPIO21)=1 SCL(GPIO22)=0 (expect 1/1)
+E (13796) pn532: Bus recovery: SCL held low by the PN532 - power-cycle it (or wire its reset pin) to clear
+I (13796) gpio: GPIO[21]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (13805) gpio: GPIO[22]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (13814) pn532: I2C init (bit-banged ~20 kHz, SDA=21 SCL=22 addr=0x24)
+W (15646) wifi: Disconnected â€” retry 0 (backoff 1000 ms)
+W (18697) wifi: Disconnected â€” retry 1 (backoff 2000 ms)
+W (19650) pn532: I2C scan: 0x24 -> ESP_ERR_TIMEOUT
+W (22748) wifi: Disconnected â€” retry 2 (backoff 4000 ms)
+I (23638) ld2410: 10s: 2277 bytes, 99 reports, 0 bad, 0 other; last state=0 dist=388cm
+W (28798) wifi: Disconnected â€” retry 3 (backoff 8000 ms)
+
+
+--- boot2_rollback.log ---
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff6438,len:5948
+ho 0 tail 12 room 4
+load:0x40080000,len:25676
+load:0x4009d000,len:2716
+entry 0x4008057c
+ [INF] Starting bootloader...
+ [INF] Bootloader port initialized.
+ [INF] Bootloader logging initialized.
+ [INF] Bootloader serial IF initialized.
+ [INF] Checking serial boot activation pin/button.
+ [INF] Skipping serial boot mode...
+ [INF] Starting boot...
+ [INF] Primary image: magic=good, swap_type=0x2, copy_done=0x1, image_ok=0x3
+ [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+ [INF] Boot source: none
+ [INF] Swap type: revert
+ [INF] br_image_off = 0x20000
+ [INF] ih_hdr_size = 0x20
+ [INF] DRAM segment: start=0x32b78, size=0x403c, vaddr=0x3ffb0000
+ [INF] IRAM segment: start=0x36bb4, size=0x14d24, vaddr=0x40080000
+ [INF] start=0x40082948
+I (13383) cpu_start: Pro cpu up.
+I (13383) cpu_start: Starting app cpu, entry point is 0x40082600
+I (0) cpu_start: App cpu up.
+I (13400) cpu_start: Pro cpu start user code
+I (13400) cpu_start: cpu freq: 160000000
+I (13400) cpu_start: Application information:
+I (13405) cpu_start: Project name:     door_controller
+I (13411) cpu_start: App version:      efee767
+I (13416) cpu_start: Compile time:     Dec  9 2026 11:38:09
+I (13422) cpu_start: ELF file SHA256:  0000000000000000...
+I (13428) cpu_start: ESP-IDF:          v4.3-dirty
+I (13434) heap_init: Initializing. RAM available for dynamic allocation:
+I (13441) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (13447) heap_init: At 3FFB8018 len 00027FE8 (159 KiB): DRAM
+I (13454) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (13460) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (13467) heap_init: At 40094D24 len 0000B2DC (44 KiB): IRAM
+I (13476) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+I (13489) main: === Door Controller Firmware ===
+I (13495) main: Firmware version: 1.0.0
+I (13536) wifi:wifi driver task: 3ffc202c, prio:23, stack:6656, core=0
+I (13537) system_api: Base MAC address is not set
+I (13537) system_api: read default base MAC address from EFUSE
+I (13556) wifi:wifi firmware version: c7d0450
+I (13556) wifi:wifi certification version: v7.0
+I (13556) wifi:config NVS flash: enabled
+I (13558) wifi:config nano formating: disabled
+I (13562) wifi:Init data frame dynamic rx buffer num: 32
+I (13567) wifi:Init management frame dynamic rx buffer num: 32
+I (13572) wifi:Init management short buffer num: 32
+I (13577) wifi:Init dynamic tx buffer num: 32
+I (13581) wifi:Init static rx buffer size: 1600
+I (13585) wifi:Init static rx buffer num: 10
+I (13589) wifi:Init dynamic rx buffer num: 32
+I (13594) wifi_init: rx ba win: 6
+I (13597) wifi_init: tcpip mbox: 32
+I (13601) wifi_init: udp mbox: 6
+I (13605) wifi_init: tcp mbox: 6
+I (13609) wifi_init: tcp tx win: 5744
+I (13614) wifi_init: tcp rx win: 5744
+I (13618) wifi_init: tcp mss: 1440
+I (13622) wifi_init: WiFi IRAM OP enabled
+I (13627) wifi_init: WiFi RX IRAM OP enabled
+I (13634) phy_init: phy_version 4670,719f9f6,Feb 18 2021,17:07:07
+I (13734) wifi:mode : sta (7c:d5:44:36:ad:34)
+I (13735) wifi:enable tsf
+I (13736) wifi: Wi-Fi STA started, connecting to "A_Linksys_To_The_Past"â€¦
+I (13740) gpio: GPIO[4]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (13741) ld2410: UART2 initialised (TX=17 RX=16 baud=256000)
+I (13754) ld2410: Presence task started
+I (13759) main: All tasks started
+I (13759) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (13772) door: Door task started (LED GPIO 2)
+I (13818) pn532: Reset pulse on GPIO4 (pin read 0 before pulse)
+I (13818) gpio: GPIO[21]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (13823) gpio: GPIO[22]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (13832) pn532: Idle lines: SDA(GPIO21)=1 SCL(GPIO22)=0 (expect 1/1)
+E (13939) pn532: Bus recovery: SCL held low by the PN532 - power-cycle it (or wire its reset pin) to clear
+I (13939) gpio: GPIO[21]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (13947) gpio: GPIO[22]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (13957) pn532: I2C init (bit-banged ~20 kHz, SDA=21 SCL=22 addr=0x24)
+W (15790) wifi: Disconnected â€” retry 0 (backoff 1000 ms)
+W (18840) wifi: Disconnected â€” retry 1 (backoff 2000 ms)
+W (19793) pn532: I2C scan: 0x24 -> ESP_ERR_TIMEOUT
+W (22891) wifi: Disconnected â€” retry 2 (backoff 4000 ms)
+I (23759) ld2410: 10s: 2277 bytes, 99 reports, 0 bad, 0 other; last state=0 dist=350cm
+W (28942) wifi: Disconnected â€” retry 3 (backoff 8000 ms)
+
+
+--- boot3_stays_on_v1_0_0.log ---
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff6438,len:5948
+ho 0 tail 12 room 4
+load:0x40080000,len:25676
+load:0x4009d000,len:2716
+entry 0x4008057c
+ [INF] Starting bootloader...
+ [INF] Bootloader port initialized.
+ [INF] Bootloader logging initialized.
+ [INF] Bootloader serial IF initialized.
+ [INF] Checking serial boot activation pin/button.
+ [INF] Skipping serial boot mode...
+ [INF] Starting boot...
+ [INF] Primary image: magic=good, swap_type=0x4, copy_done=0x1, image_ok=0x1
+ [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+ [INF] Boot source: none
+ [INF] Swap type: none
+ [INF] br_image_off = 0x20000
+ [INF] ih_hdr_size = 0x20
+ [INF] DRAM segment: start=0x32b78, size=0x403c, vaddr=0x3ffb0000
+ [INF] IRAM segment: start=0x36bb4, size=0x14d24, vaddr=0x40080000
+ [INF] start=0x40082948
+I (1914) cpu_start: Pro cpu up.
+I (1914) cpu_start: Starting app cpu, entry point is 0x40082600
+I (0) cpu_start: App cpu up.
+I (1931) cpu_start: Pro cpu start user code
+I (1931) cpu_start: cpu freq: 160000000
+I (1931) cpu_start: Application information:
+I (1935) cpu_start: Project name:     door_controller
+I (1941) cpu_start: App version:      efee767
+I (1946) cpu_start: Compile time:     Dec  9 2026 11:38:09
+I (1952) cpu_start: ELF file SHA256:  0000000000000000...
+I (1958) cpu_start: ESP-IDF:          v4.3-dirty
+I (1964) heap_init: Initializing. RAM available for dynamic allocation:
+I (1971) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (1977) heap_init: At 3FFB8018 len 00027FE8 (159 KiB): DRAM
+I (1984) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (1990) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (1997) heap_init: At 40094D24 len 0000B2DC (44 KiB): IRAM
+I (2005) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+I (2019) main: === Door Controller Firmware ===
+I (2025) main: Firmware version: 1.0.0
+I (2066) wifi:wifi driver task: 3ffc202c, prio:23, stack:6656, core=0
+I (2067) system_api: Base MAC address is not set
+I (2067) system_api: read default base MAC address from EFUSE
+I (2086) wifi:wifi firmware version: c7d0450
+I (2086) wifi:wifi certification version: v7.0
+I (2086) wifi:config NVS flash: enabled
+I (2087) wifi:config nano formating: disabled
+I (2091) wifi:Init data frame dynamic rx buffer num: 32
+I (2096) wifi:Init management frame dynamic rx buffer num: 32
+I (2102) wifi:Init management short buffer num: 32
+I (2106) wifi:Init dynamic tx buffer num: 32
+I (2110) wifi:Init static rx buffer size: 1600
+I (2114) wifi:Init static rx buffer num: 10
+I (2118) wifi:Init dynamic rx buffer num: 32
+I (2123) wifi_init: rx ba win: 6
+I (2126) wifi_init: tcpip mbox: 32
+I (2130) wifi_init: udp mbox: 6
+I (2134) wifi_init: tcp mbox: 6
+I (2138) wifi_init: tcp tx win: 5744
+I (2142) wifi_init: tcp rx win: 5744
+I (2146) wifi_init: tcp mss: 1440
+I (2150) wifi_init: WiFi IRAM OP enabled
+I (2155) wifi_init: WiFi RX IRAM OP enabled
+I (2162) phy_init: phy_version 4670,719f9f6,Feb 18 2021,17:07:07
+I (2262) wifi:mode : sta (7c:d5:44:36:ad:34)
+I (2263) wifi:enable tsf
+I (2264) wifi: Wi-Fi STA started, connecting to "A_Linksys_To_The_Past"â€¦
+I (2268) gpio: GPIO[4]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (2269) ld2410: UART2 initialised (TX=17 RX=16 baud=256000)
+I (2281) ld2410: Presence task started
+I (2281) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (2281) main: All tasks started
+I (2295) door: Door task started (LED GPIO 2)
+I (2346) pn532: Reset pulse on GPIO4 (pin read 0 before pulse)
+I (2346) gpio: GPIO[21]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (2351) gpio: GPIO[22]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (2360) pn532: Idle lines: SDA(GPIO21)=1 SCL(GPIO22)=0 (expect 1/1)
+E (2467) pn532: Bus recovery: SCL held low by the PN532 - power-cycle it (or wire its reset pin) to clear
+I (2467) gpio: GPIO[21]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (2475) gpio: GPIO[22]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (2485) pn532: I2C init (bit-banged ~20 kHz, SDA=21 SCL=22 addr=0x24)
+W (4317) wifi: Disconnected â€” retry 0 (backoff 1000 ms)
+W (7368) wifi: Disconnected â€” retry 1 (backoff 2000 ms)
+W (8321) pn532: I2C scan: 0x24 -> ESP_ERR_TIMEOUT
+W (11419) wifi: Disconnected â€” retry 2 (backoff 4000 ms)
+
+
+
+SUMMARY
+=======
+Boot 1 (test swap): MCUboot detected valid v2.0.0 in secondary, Swap type: test
+  -> Firmware version: 2.0.0 (ran successfully but did NOT call boot_set_confirmed())
+Boot 2 (revert): Since v2.0.0 was unconfirmed, Swap type: revert
+  -> Firmware version: 1.0.0 (original confirmed image restored)
+Boot 3 (stable): No pending swap, Swap type: none, image_ok=0x1
+  -> Firmware version: 1.0.0 (stays permanently)
+
+CONCLUSION: MCUboot rollback works correctly - unconfirmed images revert on next boot.

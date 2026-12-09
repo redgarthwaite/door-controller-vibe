@@ -1,0 +1,205 @@
+C:\Users\michael\Desktop\ClaudeWork\door-controller-vibe\Lab-Project-FreeRTOS-MCUBoot\lib\mcuboot\boot\espressif\hal\esp-idf/tools/check_python_dependencies.py:23: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  import pkg_resources
+Python requirements from C:\Users\michael\Desktop\ClaudeWork\door-controller-vibe\Lab-Project-FreeRTOS-MCUBoot\lib\mcuboot\boot\espressif\hal\esp-idf\requirements.txt are satisfied.
+IDF env ready: IDF_PATH=C:\Users\michael\Desktop\ClaudeWork\door-controller-vibe\Lab-Project-FreeRTOS-MCUBoot\lib\mcuboot\boot\espressif\hal\esp-idf  python=C:\Users\michael\.espressif\python_env\idf4.3_py3.11_env\Scripts\python.exe
+=== Building UNCONFIRMED image (for rollback demo) ===
+skip submodule check on internal CI
+-- Building ESP-IDF components for target esp32
+-- Project sdkconfig file C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/sdkconfig
+Loading defaults file C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/sdkconfig.defaults...
+CMake Warning (dev) at C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mbedtls/CMakeLists.txt:114 (target_sources):
+  Policy CMP0076 is not set: target_sources() command converts relative paths
+  to absolute.  Run "cmake --help-policy CMP0076" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+  A private source from a directory other than that of target "mbedcrypto"
+  has a relative path.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- App "door_controller" version: efee767-dirty
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-data.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.syscalls.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-funcs.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-time.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/build/esp-idf/esp32/esp32_out.ld
+-- Formatting application image for esp-mcuboot
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp32/ld/esp32.mcuboot.project.ld.in
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp32/ld/esp32.peripherals.ld
+-- Components: app_trace app_update asio bootloader bootloader_support bt cbor cmock coap console cxx driver efuse esp-tls esp32 esp_adc_cal esp_common esp_eth esp_event esp_gdbstub esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_ipc esp_local_ctrl esp_netif esp_pm esp_ringbuf esp_rom esp_serial_slave_link esp_system esp_timer esp_websocket_client esp_wifi espcoredump esptool_py expat fatfs freemodbus freertos hal heap idf_test jsmn json libsodium log lwip main mbedtls mdns mqtt newlib nghttp nvs_flash openssl partition_table perfmon protobuf-c protocomm pthread sdmmc soc spi_flash spiffs tcp_transport tcpip_adapter tinyusb ulp unity vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/app_trace C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/app_update C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/asio C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/bootloader C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/bootloader_support C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/bt C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/cbor C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/cmock C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/coap C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/console C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/cxx C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/driver C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/efuse C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp-tls C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp32 C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_adc_cal C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_common C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_eth C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_event C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_gdbstub C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_hid C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_http_client C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_http_server C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_https_ota C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_https_server C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_hw_support C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_ipc C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_local_ctrl C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_netif C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_pm C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_ringbuf C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_serial_slave_link C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_system C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_timer C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_websocket_client C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_wifi C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/espcoredump C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esptool_py C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/expat C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/fatfs C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/freemodbus C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/freertos C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/hal C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/heap C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/idf_test C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/jsmn C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/json C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/libsodium C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/log C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/lwip C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/main C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mbedtls C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mdns C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mqtt C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/newlib C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/nghttp C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/nvs_flash C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/openssl C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/partition_table C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/perfmon C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/protobuf-c C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/protocomm C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/pthread C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/sdmmc C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/soc C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/spi_flash C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/spiffs C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/tcp_transport C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/tcpip_adapter C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/tinyusb C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/ulp C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/unity C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/vfs C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/wear_levelling C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/wifi_provisioning C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/wpa_supplicant C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/xtensa
+-- MCUBoot app signing scheme: ecdsa-p256
+-- MCUBoot app signing key:    C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/bootloader/mcuboot-private-key.pem
+-- MCUBoot app version:        2.0.0
+-- MCUBoot app slot[0] address: 0x20000
+-- MCUBoot app slot[1] address: 0x120000
+-- MCUBoot app slot size:       0x100000
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/build
+[0/1] Re-running CMake...
+skip submodule check on internal CI
+-- Building ESP-IDF components for target esp32
+-- Project sdkconfig file C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/sdkconfig
+Loading defaults file C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/sdkconfig.defaults...
+CMake Warning (dev) at C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mbedtls/CMakeLists.txt:114 (target_sources):
+  Policy CMP0076 is not set: target_sources() command converts relative paths
+  to absolute.  Run "cmake --help-policy CMP0076" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+  A private source from a directory other than that of target "mbedcrypto"
+  has a relative path.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- App "door_controller" version: efee767-dirty
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-data.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.syscalls.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-funcs.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-time.ld
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/build/esp-idf/esp32/esp32_out.ld
+-- Formatting application image for esp-mcuboot
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp32/ld/esp32.mcuboot.project.ld.in
+-- Adding linker script C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp32/ld/esp32.peripherals.ld
+-- Components: app_trace app_update asio bootloader bootloader_support bt cbor cmock coap console cxx driver efuse esp-tls esp32 esp_adc_cal esp_common esp_eth esp_event esp_gdbstub esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_ipc esp_local_ctrl esp_netif esp_pm esp_ringbuf esp_rom esp_serial_slave_link esp_system esp_timer esp_websocket_client esp_wifi espcoredump esptool_py expat fatfs freemodbus freertos hal heap idf_test jsmn json libsodium log lwip main mbedtls mdns mqtt newlib nghttp nvs_flash openssl partition_table perfmon protobuf-c protocomm pthread sdmmc soc spi_flash spiffs tcp_transport tcpip_adapter tinyusb ulp unity vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/app_trace C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/app_update C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/asio C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/bootloader C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/bootloader_support C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/bt C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/cbor C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/cmock C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/coap C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/console C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/cxx C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/driver C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/efuse C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp-tls C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp32 C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_adc_cal C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_common C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_eth C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_event C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_gdbstub C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_hid C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_http_client C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_http_server C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_https_ota C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_https_server C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_hw_support C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_ipc C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_local_ctrl C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_netif C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_pm C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_ringbuf C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_rom C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_serial_slave_link C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_system C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_timer C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_websocket_client C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esp_wifi C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/espcoredump C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/esptool_py C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/expat C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/fatfs C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/freemodbus C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/freertos C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/hal C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/heap C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/idf_test C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/jsmn C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/json C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/libsodium C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/log C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/lwip C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/main C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mbedtls C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mdns C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mqtt C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/newlib C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/nghttp C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/nvs_flash C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/openssl C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/partition_table C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/perfmon C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/protobuf-c C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/protocomm C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/pthread C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/sdmmc C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/soc C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/spi_flash C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/spiffs C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/tcp_transport C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/tcpip_adapter C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/tinyusb C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/ulp C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/unity C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/vfs C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/wear_levelling C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/wifi_provisioning C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/wpa_supplicant C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/xtensa
+-- MCUBoot app signing scheme: ecdsa-p256
+-- MCUBoot app signing key:    C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/bootloader/mcuboot-private-key.pem
+-- MCUBoot app version:        2.0.0
+-- MCUBoot app slot[0] address: 0x20000
+-- MCUBoot app slot[1] address: 0x120000
+-- MCUBoot app slot size:       0x100000
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/build
+[1/10] Performing build step for 'bootloader'
+ninja: no work to do.
+[2/8] Building C object esp-idf/app_update/CMakeFiles/__idf_app_update.dir/esp_app_desc.c.obj
+[3/8] Linking C static library esp-idf\app_update\libapp_update.a
+[4/8] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[5/8] Linking C static library esp-idf\main\libmain.a
+[6/8] Generating ld/esp32.project.ld
+[7/8] Linking CXX executable door_controller.elf
+[8/8] Generating binary image from build executable
+Generated C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/build/door_controller.bin
+[1/1] Signing MCUBoot image: C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/proj/espressif/esp32/app/build/mcuboot-app.bin
+
+=== Flashing unconfirmed v2.0.0 to secondary slot (no reset) ===
+esptool.py v3.1-dev
+Serial port COM4
+Connecting....
+Chip is ESP32-D0WD-V3 (revision 3)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 7c:d5:44:36:ad:34
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+Configuring flash size...
+Auto-detected Flash size: 4MB
+Flash will be erased from 0x00120000 to 0x0021ffff...
+Compressed 1048576 bytes to 543128...
+Writing at 0x00120000... (2 %)
+Writing at 0x0013b12b... (5 %)
+Writing at 0x00147708... (8 %)
+Writing at 0x001524fc... (11 %)
+Writing at 0x0015aaae... (14 %)
+Writing at 0x0016015a... (17 %)
+Writing at 0x00165b06... (20 %)
+Writing at 0x0016ae31... (23 %)
+Writing at 0x0017546a... (26 %)
+Writing at 0x0017a8bf... (29 %)
+Writing at 0x0018015e... (32 %)
+Writing at 0x00186104... (35 %)
+Writing at 0x0018b906... (38 %)
+Writing at 0x00191039... (41 %)
+Writing at 0x001966f8... (44 %)
+Writing at 0x0019c083... (47 %)
+Writing at 0x001a24a9... (50 %)
+Writing at 0x001a8172... (52 %)
+Writing at 0x001ad88f... (55 %)
+Writing at 0x001b40e6... (58 %)
+Writing at 0x001b9ce0... (61 %)
+Writing at 0x001bf2b8... (64 %)
+Writing at 0x001c4470... (67 %)
+Writing at 0x001c98fc... (70 %)
+Writing at 0x001ceccb... (73 %)
+Writing at 0x001d4376... (76 %)
+Writing at 0x001d9806... (79 %)
+Writing at 0x001df066... (82 %)
+Writing at 0x001e4c53... (85 %)
+Writing at 0x001ea6f4... (88 %)
+Writing at 0x001f018d... (91 %)
+Writing at 0x001f5bf3... (94 %)
+Writing at 0x001febc2... (97 %)
+Writing at 0x002067bf... (100 %)
+Wrote 1048576 bytes (543128 compressed) at 0x00120000 in 7.2 seconds (effective 1164.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Staying in bootloader.
+
+=== Rebuilding normal (confirmed) v1.0.0 so build\ is safe to flash ===
+=== Building Door Controller firmware v1.0.0 ===
+skip submodule check on internal CI
+CMake Warning (dev) at C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mbedtls/CMakeLists.txt:114 (target_sources):
+  Policy CMP0076 is not set: target_sources() command converts relative paths
+  to absolute.  Run "cmake --help-policy CMP0076" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+  A private source from a directory other than that of target "mbedcrypto"
+  has a relative path.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+skip submodule check on internal CI
+CMake Warning (dev) at C:/Users/michael/Desktop/ClaudeWork/door-controller-vibe/Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot/boot/espressif/hal/esp-idf/components/mbedtls/CMakeLists.txt:114 (target_sources):
+  Policy CMP0076 is not set: target_sources() command converts relative paths
+  to absolute.  Run "cmake --help-policy CMP0076" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+  A private source from a directory other than that of target "mbedcrypto"
+  has a relative path.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+
+=== Signing image ===
+
+Signed image: C:\Users\michael\Desktop\ClaudeWork\door-controller-vibe\Lab-Project-FreeRTOS-MCUBoot\proj\espressif\esp32\app\build\mcuboot-app.bin
+Version:      1.0.0
+
+=== Resetting the board and capturing three boots ===
+
+=== Boot 1: test boot of v2.0.0 ===
+[INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x1
+[INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[INF] Boot source: primary slot
+[INF] Swap type: test
+I (13351) main: Firmware version: 2.0.0
+I (13413) wifi:wifi firmware version: c7d0450
+
+=== Boot 2: rollback ===
+[INF] Primary image: magic=good, swap_type=0x2, copy_done=0x1, image_ok=0x3
+[INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[INF] Boot source: none
+[INF] Swap type: revert
+I (13495) main: Firmware version: 1.0.0
+I (13556) wifi:wifi firmware version: c7d0450
+
+=== Boot 3: stays on v1.0.0 ===
+[INF] Primary image: magic=good, swap_type=0x4, copy_done=0x1, image_ok=0x1
+[INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[INF] Boot source: none
+[INF] Swap type: none
+I (2025) main: Firmware version: 1.0.0
+I (2086) wifi:wifi firmware version: c7d0450
+
+Expected: boot 1 'Firmware version: 2.0.0'; boot 2 'Swap type: revert' then
+'Firmware version: 1.0.0'; boot 3 'Swap type: none', image_ok=0x1.
+Full logs: C:\Users\michael\Desktop\ClaudeWork\door-controller-vibe\demo-logs\rollback
+Note: without the PN532 reset wire, card reads need a USB power cycle after this demo.

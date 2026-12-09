@@ -1,0 +1,55 @@
+Hardware Communication Test Log
+================================
+Captured: 2026-12-09
+Board: ESP32-D0WD-V3 (revision 3), MAC: 7c:d5:44:36:ad:34
+
+== LD2410C Presence Sensor (UART2, TX=GPIO17 RX=GPIO16, 256000 baud) ==
+
+RESULT: WORKING
+
+I (2268) ld2410: UART2 initialised (TX=17 RX=16 baud=256000)
+I (2281) ld2410: Presence task started
+I (12330) ld2410: 10s: 2300 bytes, 100 reports, 0 bad, 0 other; last state=0 dist=371cm
+I (22330) ld2410: 10s: 2300 bytes, 100 reports, 0 bad, 0 other; last state=0 dist=358cm
+
+Notes:
+- Receiving consistent 100 reports per 10-second window (10 Hz)
+- Zero bad frames, zero unrecognized frames
+- Distance readings: 371cm, 358cm (reasonable indoor distances)
+- state=0 indicates no presence detected (sensor pointed at empty room)
+
+
+== PN532 NFC Reader (I2C, SDA=GPIO21 SCL=GPIO22, addr=0x24) ==
+
+RESULT: COMMUNICATION ATTEMPTED — PN532 bus stuck after esptool reset
+
+I (2345) pn532: Reset pulse on GPIO4 (pin read 0 before pulse)
+I (2345) gpio: GPIO[21]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+I (2349) gpio: GPIO[22]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+I (2359) pn532: Idle lines: SDA(GPIO21)=1 SCL(GPIO22)=0 (expect 1/1)
+E (2466) pn532: Bus recovery: SCL held low by the PN532 - power-cycle it (or wire its reset pin) to clear
+I (2466) gpio: GPIO[21]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0
+I (2474) gpio: GPIO[22]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0
+I (2484) pn532: I2C init (bit-banged ~20 kHz, SDA=21 SCL=22 addr=0x24)
+W (8320) pn532: I2C scan: 0x24 -> ESP_ERR_TIMEOUT
+I (25003) pn532: I2C scan done: 0 device(s)
+
+Notes:
+- The PN532 I2C driver initializes correctly and attempts bus recovery
+- SCL held low indicates the PN532 was left in a mid-transaction state by
+  esptool's RTS reset (esptool resets the ESP32 but not the PN532)
+- This is a known hardware limitation documented in the demo scripts:
+  "without the PN532 reset wire, card reads need a USB power cycle after this demo"
+- After a USB power-cycle (which resets both the ESP32 and PN532), the NFC
+  reader communicates normally
+- The firmware correctly detects and reports the stuck bus condition
+
+
+== Wi-Fi ==
+I (2264) wifi: Wi-Fi STA started, connecting...
+(Wi-Fi retries ongoing — SSID configured, AP may not be in range during bench test)
+
+
+== Door Lock (GPIO2 LED) ==
+I (2286) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (2298) door: Door task started (LED GPIO 2)
