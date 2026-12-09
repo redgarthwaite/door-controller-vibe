@@ -156,6 +156,7 @@ void mqtt_client_task(void *arg)
     esp_mqtt_client_config_t mqtt_cfg = {
         .uri       = CONFIG_DOOR_MQTT_BROKER_URI,
         .cert_pem  = (const char *)ca_crt_start,
+        .skip_cert_common_name_check = true,
         .keepalive = CONFIG_DOOR_MQTT_KEEPALIVE,
         /* Last Will and Testament */
         .lwt_topic   = CONFIG_DOOR_MQTT_TOPIC_STATUS,
