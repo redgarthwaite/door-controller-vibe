@@ -7,7 +7,7 @@
  */
 
 const express = require('express');
-const http = require('http');
+const https = require('https');
 const { WebSocketServer, WebSocket } = require('ws');
 const mqtt = require('mqtt');
 const fs = require('fs');
@@ -16,9 +16,10 @@ const path = require('path');
 // ---------------------------------------------------------------------------
 // Configuration (override with env vars)
 // ---------------------------------------------------------------------------
-const HTTP_PORT      = parseInt(process.env.HTTP_PORT, 10) || 3000;
-const MQTT_URL       = process.env.MQTT_URL || 'mqtt://localhost:1883';
+const HTTPS_PORT     = parseInt(process.env.HTTPS_PORT, 10) || 3000;
+const MQTT_URL       = process.env.MQTT_URL || 'mqtts://localhost:8883';
 const ALLOWLIST_PATH = path.join(__dirname, 'allowlist.json');
+const CERT_DIR       = path.join(__dirname, '..', 'certs');
 
 // MQTT topics
 const TOPIC_STATUS     = 'door/status';
@@ -47,11 +48,20 @@ function isAllowed(uid) {
 }
 
 // ---------------------------------------------------------------------------
-// Express + HTTP server
+// TLS credentials
+// ---------------------------------------------------------------------------
+const tlsOptions = {
+  key:  fs.readFileSync(path.join(CERT_DIR, 'server.key')),
+  cert: fs.readFileSync(path.join(CERT_DIR, 'server.crt')),
+  ca:   fs.readFileSync(path.join(CERT_DIR, 'ca.crt')),
+};
+
+// ---------------------------------------------------------------------------
+// Express + HTTPS server
 // ---------------------------------------------------------------------------
 const app = express();
 app.use(express.static(path.join(__dirname, 'public')));
-const server = http.createServer(app);
+const server = https.createServer(tlsOptions, app);
 
 // ---------------------------------------------------------------------------
 // WebSocket servers (device & browser share the HTTP server, different paths)
@@ -60,7 +70,7 @@ const deviceWss  = new WebSocketServer({ noServer: true });
 const browserWss = new WebSocketServer({ noServer: true });
 
 server.on('upgrade', (req, socket, head) => {
-  const { pathname } = new URL(req.url, `http://${req.headers.host}`);
+  const { pathname } = new URL(req.url, `https://${req.headers.host}`);
   if (pathname === '/ws') {
     deviceWss.handleUpgrade(req, socket, head, ws => deviceWss.emit('connection', ws, req));
   } else if (pathname === '/dashboard') {
@@ -175,6 +185,7 @@ const mqttClient = mqtt.connect(MQTT_URL, {
   clientId: 'door-host-server',
   clean: true,
   reconnectPeriod: 2000,
+  ca: [fs.readFileSync(path.join(CERT_DIR, 'ca.crt'))],
 });
 
 mqttClient.on('connect', () => {
@@ -241,9 +252,10 @@ mqttClient.on('reconnect', () => console.log('[mqtt] reconnecting…'));
 // ---------------------------------------------------------------------------
 // Start
 // ---------------------------------------------------------------------------
-server.listen(HTTP_PORT, () => {
-  console.log(`Door Controller Host running on http://localhost:${HTTP_PORT}`);
-  console.log(`  Dashboard:  http://localhost:${HTTP_PORT}/`);
-  console.log(`  Device WS:  ws://localhost:${HTTP_PORT}/ws`);
-  console.log(`  Browser WS: ws://localhost:${HTTP_PORT}/dashboard`);
+server.listen(HTTPS_PORT, () => {
+  console.log(`Door Controller Host running on https://localhost:${HTTPS_PORT}`);
+  console.log(`  Dashboard:  https://localhost:${HTTPS_PORT}/`);
+  console.log(`  Device WS:  wss://localhost:${HTTPS_PORT}/ws`);
+  console.log(`  Browser WS: wss://localhost:${HTTPS_PORT}/dashboard`);
+  console.log(`  MQTT:       ${MQTT_URL}`);
 });
