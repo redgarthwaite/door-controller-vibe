@@ -20,6 +20,9 @@
 
 static const char *TAG = "mqtt";
 
+extern const uint8_t ca_crt_start[] asm("_binary_ca_crt_start");
+extern const uint8_t ca_crt_end[]   asm("_binary_ca_crt_end");
+
 static esp_mqtt_client_handle_t s_mqtt = NULL;
 static SemaphoreHandle_t s_mqtt_mutex  = NULL;
 
@@ -152,6 +155,7 @@ void mqtt_client_task(void *arg)
 
     esp_mqtt_client_config_t mqtt_cfg = {
         .uri       = CONFIG_DOOR_MQTT_BROKER_URI,
+        .cert_pem  = (const char *)ca_crt_start,
         .keepalive = CONFIG_DOOR_MQTT_KEEPALIVE,
         /* Last Will and Testament */
         .lwt_topic   = CONFIG_DOOR_MQTT_TOPIC_STATUS,

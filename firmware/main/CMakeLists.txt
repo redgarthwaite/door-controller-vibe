@@ -29,6 +29,8 @@ idf_component_register(
         "${MCUBOOT_DIR}/boot/bootutil/include"
         "${IDF_PATH}/components/bootloader_support/include_bootloader"
         "${IDF_PATH}/components/esp_system/port/include"
+    EMBED_TXTFILES
+        "${PROJECT_DIR}/certs/ca.crt"
     # No REQUIRES: like the lab project's app, main depends on all components
     # (start.c needs bootloader_support, esp_system private headers, hal, ...)
 )

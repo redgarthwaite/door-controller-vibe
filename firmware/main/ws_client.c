@@ -17,6 +17,9 @@
 
 static const char *TAG = "ws";
 
+extern const uint8_t ca_crt_start[] asm("_binary_ca_crt_start");
+extern const uint8_t ca_crt_end[]   asm("_binary_ca_crt_end");
+
 static esp_websocket_client_handle_t s_ws = NULL;
 static volatile bool s_connected = false;
 
@@ -65,6 +68,7 @@ void ws_task(void *arg)
 
     esp_websocket_client_config_t ws_cfg = {
         .uri                = CONFIG_DOOR_WS_URI,
+        .cert_pem           = (const char *)ca_crt_start,
         /* IDF 4.3 has no reconnect_timeout_ms field: auto-reconnect uses a
          * fixed 10 s delay (WEBSOCKET_RECONNECT_TIMEOUT_MS), so
          * CONFIG_DOOR_WS_RECONNECT_MS is not applied on this IDF version. */

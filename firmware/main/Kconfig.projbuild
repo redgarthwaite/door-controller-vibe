@@ -23,9 +23,9 @@ menu "Door Controller Configuration"
     menu "MQTT Settings"
         config DOOR_MQTT_BROKER_URI
             string "MQTT Broker URI"
-            default "mqtt://192.168.1.100:1883"
+            default "mqtts://192.168.1.100:8883"
             help
-                URI of the MQTT broker (e.g. mqtt://host:1883).
+                URI of the MQTT broker (e.g. mqtts://host:8883 for TLS).
 
         config DOOR_MQTT_TOPIC_STATUS
             string "MQTT status topic"
@@ -54,9 +54,9 @@ menu "Door Controller Configuration"
     menu "WebSocket Settings"
         config DOOR_WS_URI
             string "WebSocket Server URI"
-            default "ws://192.168.1.100:3000/ws"
+            default "wss://192.168.1.100:3000/ws"
             help
-                WebSocket endpoint that receives presence data.
+                WebSocket endpoint that receives presence data (wss:// for TLS).
 
         config DOOR_WS_RECONNECT_MS
             int "WebSocket reconnect interval (ms)"

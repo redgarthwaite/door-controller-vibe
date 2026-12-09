@@ -109,8 +109,8 @@ void app_main(void)
     /*                           Function            Name        Stack   Param Priority */
     xTaskCreate(presence_task,      "presence",   4096, NULL, 5, NULL);
     xTaskCreate(nfc_task,           "nfc",        4096, NULL, 5, NULL);
-    xTaskCreate(ws_task,            "ws_client",  4096, NULL, 4, NULL);
-    xTaskCreate(mqtt_client_task,   "mqtt",       4096, NULL, 4, NULL);
+    xTaskCreate(ws_task,            "ws_client",  8192, NULL, 4, NULL);
+    xTaskCreate(mqtt_client_task,   "mqtt",       8192, NULL, 4, NULL);
     xTaskCreate(door_task,          "door",       2048, NULL, 6, NULL);
 
     ESP_LOGI(TAG, "All tasks started");
