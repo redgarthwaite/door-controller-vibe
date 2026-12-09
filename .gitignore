@@ -13,6 +13,10 @@ host/node_modules/
 # Keys (generated during build — do NOT commit real keys)
 *.pem
 
+# TLS private keys (certs/*.crt are committed for the demo)
+certs/ca.key
+certs/server.key
+
 # IDE
 .vscode/
 .idea/
