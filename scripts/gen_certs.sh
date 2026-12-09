@@ -27,7 +27,7 @@ subjectKeyIdentifier = hash
 basicConstraints = CA:FALSE
 keyUsage = critical, digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
-subjectAltName = IP:$HOST_IP
+subjectAltName = DNS:localhost, IP:127.0.0.1, IP:$HOST_IP
 subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid,issuer
 EOF

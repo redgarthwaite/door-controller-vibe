@@ -29,7 +29,7 @@ subjectKeyIdentifier = hash
 basicConstraints = CA:FALSE
 keyUsage = critical, digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
-subjectAltName = IP:$HostIP
+subjectAltName = DNS:localhost, IP:127.0.0.1, IP:$HostIP
 subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid,issuer
 "@ | Set-Content -Path $SanCnf -Encoding ascii
