@@ -1,11 +1,29 @@
 # Main component CMakeLists.txt for Door Controller firmware
 
 # Paths to MCUboot / Lab-Project sources
+# CMAKE_CURRENT_LIST_DIR may resolve through the junction (app/main/ inside
+# Lab-Project) or as the real path (firmware/main/).  Try both.
 if(NOT DEFINED MCUBOOT_DIR)
-    set(MCUBOOT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../../lib/mcuboot")
+    get_filename_component(_MCU_A "${CMAKE_CURRENT_LIST_DIR}/../../../../../lib/mcuboot" ABSOLUTE)
+    get_filename_component(_MCU_B "${CMAKE_CURRENT_LIST_DIR}/../../Lab-Project-FreeRTOS-MCUBoot/lib/mcuboot" ABSOLUTE)
+    if(IS_DIRECTORY "${_MCU_A}")
+        set(MCUBOOT_DIR "${_MCU_A}")
+    elseif(IS_DIRECTORY "${_MCU_B}")
+        set(MCUBOOT_DIR "${_MCU_B}")
+    else()
+        message(FATAL_ERROR "Cannot find mcuboot at ${_MCU_A} or ${_MCU_B}")
+    endif()
 endif()
 if(NOT DEFINED BOOTLOADER_PORT_DIR)
-    set(BOOTLOADER_PORT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../../port/espressif/src")
+    get_filename_component(_PORT_A "${CMAKE_CURRENT_LIST_DIR}/../../../../../port/espressif/src" ABSOLUTE)
+    get_filename_component(_PORT_B "${CMAKE_CURRENT_LIST_DIR}/../../Lab-Project-FreeRTOS-MCUBoot/port/espressif/src" ABSOLUTE)
+    if(IS_DIRECTORY "${_PORT_A}")
+        set(BOOTLOADER_PORT_DIR "${_PORT_A}")
+    elseif(IS_DIRECTORY "${_PORT_B}")
+        set(BOOTLOADER_PORT_DIR "${_PORT_B}")
+    else()
+        message(FATAL_ERROR "Cannot find bootloader port at ${_PORT_A} or ${_PORT_B}")
+    endif()
 endif()
 
 set(BOOTLOADER_DIR ${MCUBOOT_DIR}/boot/freertos/include)
